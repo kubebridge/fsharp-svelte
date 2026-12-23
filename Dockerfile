@@ -43,5 +43,5 @@ WORKDIR /root/app/
 
 COPY --from=build /root/build/.deploy ./
 
-EXPOSE 80/tcp
+EXPOSE 8080/tcp
 CMD ["dotnet", "Server.dll"]

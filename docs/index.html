@@ -20,296 +20,7 @@
             rel="stylesheet"
             href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Onest:wght@400;500;600&display=swap"
         />
-        <style>
-            :root {
-                color-scheme: light dark;
-                --page: light-dark(#f5f7fa, #0f131a);
-                --card: light-dark(#ffffff, #171c25);
-                --raised: light-dark(#eaeef4, #222937);
-                --line: light-dark(#dce2ea, #2a3240);
-                --text: light-dark(#111827, #eef0f5);
-                --text-soft: light-dark(#4b5565, #a9b1c1);
-                --server: light-dark(#1f668f, #74c5ea);
-                --server-tint: light-dark(#e0f0f8, #17303f);
-                --client: light-dark(#b83200, #ff9a75);
-                --client-tint: light-dark(#ffebe3, #402318);
-                --gutter: clamp(1.25rem, 5vw, 6rem);
-
-                font-family: "Onest", system-ui, sans-serif;
-                line-height: 1.6;
-                color: var(--text);
-                background-color: var(--page);
-                -webkit-font-smoothing: antialiased;
-            }
-
-            * {
-                box-sizing: border-box;
-            }
-
-            body,
-            h1,
-            h2,
-            h3,
-            p,
-            pre,
-            dl,
-            dd {
-                margin: 0;
-            }
-
-            h1 {
-                font-size: clamp(2.375rem, 4.2vw, 4rem);
-                font-weight: 600;
-                line-height: 1.08;
-                letter-spacing: -0.03em;
-                text-wrap: balance;
-            }
-
-            h2 {
-                font-size: clamp(1.625rem, 2.6vw, 2.25rem);
-                font-weight: 600;
-                line-height: 1.2;
-                letter-spacing: -0.01em;
-            }
-
-            a {
-                color: inherit;
-            }
-
-            code,
-            pre {
-                font-family: "JetBrains Mono", ui-monospace, monospace;
-                font-size: 0.875rem;
-            }
-
-            pre {
-                padding: 1.25rem 1.5rem;
-                line-height: 1.75;
-                overflow-x: auto;
-            }
-
-            .declaration {
-                color: light-dark(#3451c6, #93a8ff);
-            }
-
-            .keyword {
-                color: light-dark(#7b3fa0, #c9a0ec);
-            }
-
-            .string {
-                color: light-dark(#1c6b45, #8fd3a8);
-            }
-
-            .type {
-                color: light-dark(#8a5a00, #e6c07b);
-            }
-
-            :focus-visible {
-                outline: 2px solid var(--server);
-                outline-offset: 3px;
-            }
-
-            header,
-            footer {
-                display: flex;
-                flex-wrap: wrap;
-                align-items: center;
-                justify-content: space-between;
-                gap: 0.5rem 1.5rem;
-                padding: 1rem var(--gutter);
-            }
-
-            .brand {
-                display: flex;
-                align-items: center;
-                gap: 0.5rem;
-                font-weight: 600;
-            }
-
-            .brand img {
-                height: 1.75rem;
-            }
-
-            main {
-                padding: clamp(2rem, 5vw, 4.5rem) var(--gutter);
-            }
-
-            section {
-                margin-top: clamp(4rem, 8vw, 7rem);
-            }
-
-            .lead {
-                max-width: 40rem;
-                margin-top: 1rem;
-                font-size: 1.125rem;
-                color: var(--text-soft);
-            }
-
-            .split {
-                display: grid;
-                grid-template-columns: repeat(
-                    auto-fit,
-                    minmax(min(100%, 26rem), 1fr)
-                );
-                gap: clamp(1.5rem, 4vw, 5rem);
-                align-items: center;
-            }
-
-            .button {
-                display: inline-flex;
-                align-items: center;
-                min-height: 2.75rem;
-                margin-top: 2rem;
-                padding: 0 1.25rem;
-                border: 0;
-                border-radius: 10px;
-                font: inherit;
-                font-weight: 600;
-                text-decoration: none;
-                color: var(--server);
-                background-color: var(--server-tint);
-                cursor: pointer;
-                transition: background-color 150ms;
-            }
-
-            .button:hover {
-                background-color: var(--raised);
-            }
-
-            .panel {
-                min-width: 0;
-                border: 1px solid var(--line);
-                border-radius: 16px;
-                overflow: hidden;
-                background-color: var(--card);
-            }
-
-            .bar {
-                display: flex;
-                flex-wrap: wrap;
-                align-items: center;
-                justify-content: space-between;
-                gap: 0.25rem 1rem;
-                min-height: 3.25rem;
-                padding: 0.5rem 1.5rem;
-                border-bottom: 1px solid var(--line);
-            }
-
-            .bar .button {
-                min-height: 2.25rem;
-                margin: 0;
-                padding: 0 0.875rem;
-                font-size: 0.875rem;
-            }
-
-            .bar.server {
-                color: var(--server);
-                background-color: var(--server-tint);
-            }
-
-            .bar.client {
-                color: var(--client);
-                background-color: var(--client-tint);
-            }
-
-            .note {
-                padding: 0 1.5rem 1.25rem;
-                color: var(--text-soft);
-            }
-
-            .wire {
-                display: flex;
-                flex-wrap: wrap;
-                align-items: center;
-                gap: 0.25rem 1rem;
-                padding: 0.875rem 1.5rem;
-                border-block: 1px solid var(--line);
-            }
-
-            .wire .reply {
-                color: var(--text-soft);
-                overflow-wrap: anywhere;
-            }
-
-            .result {
-                padding: 1.25rem 1.5rem;
-                border-top: 1px solid var(--line);
-                font-size: 1.5rem;
-                font-weight: 600;
-            }
-
-            .trip .bar {
-                border-bottom: 0;
-            }
-
-            .commands {
-                margin-top: 2rem;
-            }
-
-            .pair {
-                display: grid;
-                grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-                margin-top: 2rem;
-            }
-
-            .pair pre {
-                font-size: 0.8125rem;
-            }
-
-            .pair .wire {
-                flex-direction: column;
-                justify-content: center;
-                width: 12rem;
-                text-align: center;
-                border-block: 0;
-                border-inline: 1px solid var(--line);
-            }
-
-            @media (max-width: 72rem) {
-                .hero {
-                    grid-template-columns: minmax(0, 1fr);
-                }
-            }
-
-            @media (max-width: 88rem) {
-                .pair {
-                    grid-template-columns: minmax(0, 1fr);
-                }
-
-                .pair .wire {
-                    width: auto;
-                    text-align: left;
-                    flex-direction: row;
-                    justify-content: flex-start;
-                    border-inline: 0;
-                    border-block: 1px solid var(--line);
-                }
-            }
-            dl {
-                display: grid;
-                grid-template-columns: repeat(
-                    auto-fit,
-                    minmax(min(100%, 20rem), 1fr)
-                );
-                gap: 2rem clamp(2rem, 4vw, 5rem);
-                margin-top: 2rem;
-            }
-
-            dt {
-                font-weight: 600;
-            }
-
-            dd {
-                margin-top: 0.25rem;
-                color: var(--text-soft);
-            }
-
-            footer {
-                padding-block: 2rem;
-                border-top: 1px solid var(--line);
-                color: var(--text-soft);
-            }
-        </style>
+        <link rel="stylesheet" href="style.css" />
     </head>
     <body>
         <header>
@@ -318,7 +29,10 @@
                 <img src="svelte.svg" alt="" />
                 F# + Svelte
             </span>
-            <a href="https://github.com/kubebridge/fsharp-svelte">GitHub</a>
+            <nav>
+                <a href="guide.html">Guide</a>
+                <a href="https://github.com/kubebridge/fsharp-svelte">GitHub</a>
+            </nav>
         </header>
 
         <main>
@@ -418,6 +132,7 @@ let routes: Endpoint list =
 {/await}</pre>
                     </div>
                 </div>
+                <a class="button" href="guide.html">Read the full guide</a>
             </section>
             <section>
                 <h2>What is included</h2>
@@ -470,28 +185,8 @@ let routes: Endpoint list =
             >
         </footer>
 
+        <script src="highlight.js"></script>
         <script>
-            // Just enough F#, Svelte and shell for the snippets on this page
-            const token =
-                /("[^"]*"|\b[A-Z]\w*|<\/?\w+|\{[#/]\w+|\$\w+|\b(?:let|const|fun|task|return|await|as)\b!?|^(?:npx|cd|dotnet)\b| -\w\b)/m;
-            const kind = (part) => {
-                if (part[0] === `"`) return "string";
-                if (/^[A-Z]/.test(part)) return "type";
-                return /^(let|const|fun|npx|cd|dotnet|<)/.test(part)
-                    ? "declaration"
-                    : "keyword";
-            };
-            for (const pre of document.querySelectorAll("pre")) {
-                const parts = pre.textContent.split(token).map((part, i) => {
-                    if (i % 2 === 0) return part;
-                    const span = document.createElement("span");
-                    span.className = kind(part);
-                    span.textContent = part;
-                    return span;
-                });
-                pre.replaceChildren(...parts);
-            }
-
             const button = document.getElementById("copy");
             button.addEventListener("click", async () => {
                 const commands = document.getElementById("commands");

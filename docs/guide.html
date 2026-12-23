@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Guide | F# + Svelte starter</title>
+        <meta
+            name="description"
+            content="How the F# and Svelte starter works, how to add a feature to it, and how to deploy it."
+        />
+        <link rel="icon" type="image/svg+xml" href="fsharp.svg" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Onest:wght@400;500;600&display=swap"
+        />
+        <link rel="stylesheet" href="style.css" />
+        <link rel="stylesheet" href="guide.css" />
+    </head>
+    <body>
+        <header>
+            <a class="brand" href="./">
+                <img src="fsharp.svg" alt="" />
+                <img src="svelte.svg" alt="" />
+                F# + Svelte
+            </a>
+            <nav>
+                <a href="guide.html" aria-current="page">Guide</a>
+                <a href="https://github.com/kubebridge/fsharp-svelte">GitHub</a>
+            </nav>
+        </header>
+
+        <main class="guide">
+            <nav class="toc" aria-label="On this page">
+                <a href="#request">How a request travels</a>
+                <a href="#layout">Project layout</a>
+                <a href="#feature">Build a feature</a>
+                <a href="#routing">Pages and routing</a>
+                <a href="#commands">Commands</a>
+                <a href="#deploy">Deploying</a>
+                <a href="#trouble">Troubleshooting</a>
+            </nav>
+
+            <div class="content">
+                <h1>Guide</h1>
+                <p class="lead">
+                    How the starter fits together, how to add a feature to it,
+                    and how to put it on a server. To create an app first, see
+                    <a href="./">the start page</a>.
+                </p>
+
+                <section id="request">
+                    <h2>How a request travels</h2>
+                    <p class="lead">
+                        While you develop, Vite and F# run as two servers and
+                        you only open Vite's. In production, F# serves
+                        everything.
+                    </p>
+                    <div class="panel flow" id="flow">
+                        <div class="bar">
+                            <div class="choices" id="mode">
+                                <button
+                                    type="button"
+                                    value="dev"
+                                    aria-pressed="true"
+                                >
+                                    Development
+                                </button>
+                                <button
+                                    type="button"
+                                    value="prod"
+                                    aria-pressed="false"
+                                >
+                                    Production
+                                </button>
+                            </div>
+                            <div class="choices" id="kind">
+                                <button
+                                    type="button"
+                                    value="api"
+                                    aria-pressed="true"
+                                >
+                                    Call the API
+                                </button>
+                                <button
+                                    type="button"
+                                    value="page"
+                                    aria-pressed="false"
+                                >
+                                    Open a page
+                                </button>
+                            </div>
+                        </div>
+                        <div class="stage" id="stage">
+                            <div class="node" data-node="browser">
+                                <strong>Browser</strong>
+                                <span>Svelte app</span>
+                            </div>
+                            <div class="node vite" data-node="vite">
+                                <strong>Vite</strong>
+                                <code>:3000</code>
+                            </div>
+                            <div class="node server" data-node="server">
+                                <strong>F#</strong>
+                                <code id="server-port">:5000</code>
+                            </div>
+                            <code
+                                class="packet"
+                                id="packet"
+                                aria-hidden="true"
+                            ></code>
+                        </div>
+                        <ol class="steps" id="steps">
+                            <li data-at="browser">
+                                <strong>Browser</strong>
+                                <p>
+                                    The page requests
+                                    <code>/api/greet/Ada</code>.
+                                </p>
+                            </li>
+                            <li data-at="vite">
+                                <strong>Vite</strong>
+                                <p>
+                                    The path starts with <code>/api/</code>, so
+                                    it goes on to F#.
+                                </p>
+                            </li>
+                            <li data-at="server">
+                                <strong>F#</strong>
+                                <p>
+                                    Giraffe finds the route and runs
+                                    <code>greetHandler</code>.
+                                </p>
+                            </li>
+                            <li data-at="vite">
+                                <strong>Vite</strong>
+                                <p>The JSON passes back through unchanged.</p>
+                            </li>
+                            <li data-at="browser">
+                                <strong>Browser</strong>
+                                <p>Svelte shows the reply on the page.</p>
+                            </li>
+                        </ol>
+                    </div>
+                    <p class="after">
+                        Start every API route with <code>/api/</code>. Any other
+                        address is treated as a page.
+                    </p>
+                </section>
+
+                <section id="layout">
+                    <h2>Project layout</h2>
+                    <div class="areas">
+                        <div class="panel">
+                            <div class="bar server">
+                                <strong>Server</strong><code>src/Server</code>
+                            </div>
+                            <dl class="files">
+                                <dt><code>Program.fs</code></dt>
+                                <dd>Types, handlers, routes and startup</dd>
+                                <dt>
+                                    <code>Properties/launchSettings.json</code>
+                                </dt>
+                                <dd>The development port</dd>
+                                <dt><code>Server.fsproj</code></dt>
+                                <dd>
+                                    Packages, and the list of
+                                    <code>.fs</code> files in compile order
+                                </dd>
+                            </dl>
+                        </div>
+                        <div class="panel">
+                            <div class="bar client">
+                                <strong>Client</strong><code>src/Client</code>
+                            </div>
+                            <dl class="files">
+                                <dt><code>src/routes</code></dt>
+                                <dd>One file per page</dd>
+                                <dt><code>src/lib</code></dt>
+                                <dd>Components that pages share</dd>
+                                <dt><code>src/server.d.ts</code></dt>
+                                <dd>TypeScript versions of the F# types</dd>
+                                <dt><code>src/app.css</code></dt>
+                                <dd>Colours, fonts and shared styles</dd>
+                            </dl>
+                        </div>
+                        <div class="panel">
+                            <div class="bar build">
+                                <strong>Build and tests</strong>
+                            </div>
+                            <dl class="files">
+                                <dt><code>build.fsx</code></dt>
+                                <dd>Every command, written in F#</dd>
+                                <dt><code>test/Server.Tests</code></dt>
+                                <dd>xunit tests for the handlers</dd>
+                                <dt><code>Dockerfile</code></dt>
+                                <dd>One image with the server and client</dd>
+                                <dt><code>global.json</code></dt>
+                                <dd>The .NET SDK version</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="feature">
+                    <h2>Build a feature</h2>
+                    <p class="lead">
+                        This adds a page at <code>/greet/Ada</code> that shows a
+                        greeting from the server. It touches every part you will
+                        normally work in.
+                    </p>
+
+                    <div class="step">
+                        <div>
+                            <h3>1. Answer the call in F#</h3>
+                            <p>
+                                Add the type under <code>Message</code>, the
+                                handler above <code>routes</code>, and the new
+                                route to the list. <code>%s</code> takes that
+                                part of the address and passes it to the
+                                handler.
+                            </p>
+                        </div>
+                        <div class="panel trip">
+                            <div class="bar server">
+                                <strong>F#</strong
+                                ><code>src/Server/Program.fs</code>
+                            </div>
+                            <pre>
+type Greeting =
+    {
+        Name : string
+        Reply : string
+    }
+
+let greetHandler (name: string) : HttpHandler =
+    json { Name = name; Reply = $"Hello, {name}!" }
+
+let routes: Endpoint list =
+    [
+        route "/api/hello" indexHandler
+        routef "/api/greet/%s" greetHandler
+    ]</pre>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div>
+                            <h3>2. Describe the reply in TypeScript</h3>
+                            <p>
+                                Giraffe writes field names in camel case, so
+                                <code>Reply</code> arrives as
+                                <code>reply</code>.
+                            </p>
+                            <p>
+                                Nothing checks this file against the F# type.
+                                When you change one, change the other.
+                            </p>
+                        </div>
+                        <div class="panel trip">
+                            <div class="bar client">
+                                <strong>TypeScript</strong
+                                ><code>src/Client/src/server.d.ts</code>
+                            </div>
+                            <pre>
+namespace Server {
+    type Message = {
+        text: string;
+    };
+    type Greeting = {
+        name: string;
+        reply: string;
+    };
+}</pre>
+                        </div>
+                    </div>
+
+                    <div class="panel names" id="names">
+                        <div>
+                            <strong class="on-server">F# record</strong>
+                            <code>Name</code>
+                            <code>Reply</code>
+                        </div>
+                        <div>
+                            <strong>JSON</strong>
+                            <code>"name": "Ada"</code>
+                            <code>"reply": "Hello, Ada!"</code>
+                        </div>
+                        <div>
+                            <strong class="on-client">TypeScript</strong>
+                            <code>greeting.name</code>
+                            <code>greeting.reply</code>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div>
+                            <h3>3. Add the page</h3>
+                            <p>
+                                The brackets in the file name make
+                                <code>name</code> a parameter. The page loads
+                                again when the parameter changes, and shows a
+                                message if the call fails.
+                            </p>
+                        </div>
+                        <div class="panel trip">
+                            <div class="bar client">
+                                <strong>Svelte</strong
+                                ><code
+                                    >src/Client/src/routes/greet/[name].svelte</code
+                                >
+                            </div>
+                            <pre>
+&lt;script lang="ts"&gt;
+    import { route } from "sv-router/generated";
+
+    const { name } = $derived(route.getParams("/greet/:name"));
+
+    async function load(name: string) {
+        const response = await fetch(
+            `/api/greet/${encodeURIComponent(name)}`,
+        );
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return (await response.json()) as Server.Greeting;
+    }
+&lt;/script&gt;
+
+{#await load(name)}
+    &lt;p&gt;Loading&lt;/p&gt;
+{:then greeting}
+    &lt;h1&gt;{greeting.reply}&lt;/h1&gt;
+{:catch error}
+    &lt;p&gt;{error.message}&lt;/p&gt;
+{/await}</pre>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div>
+                            <h3>4. Test the handler</h3>
+                            <p>
+                                A handler is a function, so a test can call it
+                                without starting a server. Add this to the end
+                                of the file, then run
+                                <code>dotnet fsi build.fsx -t test</code>.
+                            </p>
+                        </div>
+                        <div class="panel trip">
+                            <div class="bar server">
+                                <strong>F#</strong
+                                ><code>test/Server.Tests/Tests.fs</code>
+                            </div>
+                            <pre>
+[&lt;Fact&gt;]
+let ``greetHandler should return 200 OK`` () =
+    task {
+        let ctx = createDefaultContext()
+
+        let! _ = greetHandler "Ada" next ctx
+
+        Assert.Equal(StatusCodes.Status200OK, ctx.Response.StatusCode)
+    }</pre>
+                        </div>
+                    </div>
+                    <p class="after">
+                        With the app running, open
+                        <code>http://localhost:3000/greet/Ada</code>.
+                    </p>
+                </section>
+
+                <section id="routing">
+                    <h2>Pages and routing</h2>
+                    <p class="lead">
+                        The path of a file in <code>src/Client/src/routes</code>
+                        is the address of its page. Choose a file to see where
+                        it appears.
+                    </p>
+                    <div class="explorer">
+                        <div class="choices tree" id="tree">
+                            <button type="button" aria-pressed="true">
+                                index.svelte
+                            </button>
+                            <button type="button" aria-pressed="false">
+                                greet/[name].svelte
+                            </button>
+                            <button type="button" aria-pressed="false">
+                                routing/index.lazy.svelte
+                            </button>
+                            <button type="button" aria-pressed="false">
+                                routing/main/index.svelte</button
+                            ><button type="button" aria-pressed="false">
+                                routing/main/sub.svelte</button
+                            ><button type="button" aria-pressed="false">
+                                [...notfound].svelte
+                            </button>
+                        </div>
+                        <div class="panel window" aria-live="polite">
+                            <div class="bar">
+                                <code id="address">localhost:3000/</code>
+                            </div>
+                            <div class="frame">
+                                <code>layout.svelte</code>
+                                <div class="nest" id="nest">
+                                    <code>routing/main/layout.svelte</code>
+                                    <div class="slot" id="slot">
+                                        <code id="file">index.svelte</code>
+                                        <p id="about">The landing page.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <dl class="notes">
+                        <div>
+                            <dt>Nested pages</dt>
+                            <dd>
+                                Each folder adds a part to the address, and
+                                <code>index.svelte</code> is the page for the
+                                folder itself.
+                                <code>routing.main.sub.svelte</code> gives the
+                                same address without folders, but a layout needs
+                                a folder.
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>Layouts</dt>
+                            <dd>
+                                <code>layout.svelte</code> wraps every page in
+                                its folder and below, and stays in place when
+                                the page inside it changes.
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>Links</dt>
+                            <dd>
+                                Write <code>href={p("/routing")}</code>, with
+                                <code>p</code> from
+                                <code>sv-router/generated</code>. A link to a
+                                page that doesn't exist fails the type check.
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>Lazy pages</dt>
+                            <dd>
+                                Name the file
+                                <code>reports/index.lazy.svelte</code>.
+                                <code>reports.lazy.svelte</code> would be served
+                                at <code>/reports/lazy</code>.
+                            </dd>
+                        </div>
+                    </dl>
+                    <p class="after">
+                        The
+                        <a
+                            href="https://sv-router.dev/guide/file-based/route-definition"
+                            >sv-router guide</a
+                        >
+                        covers route groups, hooks and search parameters.
+                    </p>
+                </section>
+
+                <section id="commands">
+                    <h2>Commands</h2>
+                    <p class="lead">
+                        Run these from the project folder. Each one runs its
+                        steps from left to right.
+                    </p>
+                    <div class="panel targets">
+                        <div>
+                            <code>dotnet fsi build.fsx -t run</code>
+                            <ol>
+                                <li>Clean</li>
+                                <li>npm install</li>
+                                <li>Build</li>
+                                <li class="last">Start both servers</li>
+                            </ol>
+                        </div>
+                        <div>
+                            <code>dotnet fsi build.fsx -t bundle</code>
+                            <ol>
+                                <li>Clean</li>
+                                <li>npm install</li>
+                                <li class="last">Publish to .deploy</li>
+                            </ol>
+                        </div>
+                        <div>
+                            <code>dotnet fsi build.fsx -t test</code>
+                            <ol>
+                                <li class="last">Run the server tests</li>
+                            </ol>
+                        </div>
+                        <div>
+                            <code>dotnet fsi build.fsx -t format</code>
+                            <ol>
+                                <li class="last">Format the F# server code</li>
+                            </ol>
+                        </div>
+                        <div>
+                            <code>npm run check --prefix src/Client</code>
+                            <ol>
+                                <li class="last">Type check the client</li>
+                            </ol>
+                        </div>
+                        <div>
+                            <code>npm run format --prefix src/Client</code>
+                            <ol>
+                                <li class="last">Format the client code</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <p class="after">
+                        If <code>format</code> can't find Fantomas, run
+                        <code>dotnet tool restore</code> once.
+                    </p>
+                </section>
+
+                <section id="deploy">
+                    <h2>Deploying</h2>
+                    <p class="lead">
+                        The bundle command puts the server and the built client
+                        in one folder. One process serves both.
+                    </p>
+                    <div class="merge">
+                        <div class="sources">
+                            <div class="node server">
+                                <strong>src/Server</strong>
+                                <span>dotnet publish</span>
+                            </div>
+                            <div class="node client">
+                                <strong>src/Client</strong>
+                                <span>vite build</span>
+                            </div>
+                        </div>
+                        <svg
+                            viewBox="0 0 100 100"
+                            preserveAspectRatio="none"
+                            aria-hidden="true"
+                        >
+                            <path
+                                class="from-server"
+                                d="M0 25 C50 25 50 50 100 50"
+                            />
+                            <path
+                                class="from-client"
+                                d="M0 75 C50 75 50 50 100 50"
+                            />
+                        </svg>
+                        <div class="node output">
+                            <strong>.deploy</strong>
+                            <code class="on-server">Server.dll</code>
+                            <code class="on-client">public/index.html</code>
+                            <code class="on-client">public/assets</code>
+                        </div>
+                    </div>
+                    <div class="areas two">
+                        <div class="panel">
+                            <div class="bar">
+                                <strong>On a server with .NET 10</strong>
+                            </div>
+                            <pre>
+cd .deploy
+dotnet Server.dll --urls http://localhost:8080</pre>
+                            <p class="note">
+                                Start it from inside the folder, because it
+                                looks for <code>public</code> in the current
+                                directory.
+                            </p>
+                        </div>
+                        <div class="panel">
+                            <div class="bar"><strong>With Docker</strong></div>
+                            <pre>
+docker build -t my-app .
+docker run -it -p 8080:8080 my-app</pre>
+                            <p class="note">
+                                The build installs .NET and Node.js for you. The
+                                app listens on port 8080 in the container.
+                            </p>
+                        </div>
+                    </div>
+                    <p class="after">
+                        Both serve plain HTTP. For a public site, put a reverse
+                        proxy or your host's load balancer in front to handle
+                        HTTPS.
+                    </p>
+                </section>
+
+                <section id="trouble">
+                    <h2>Troubleshooting</h2>
+                    <div class="faq">
+                        <details>
+                            <summary>
+                                Port 3000 or 5000 is already in use
+                            </summary>
+                            <p>
+                                The client port is in
+                                <code>src/Client/vite.config.ts</code>. The
+                                server port is in
+                                <code
+                                    >src/Server/Properties/launchSettings.json</code
+                                >, and the proxy target in
+                                <code>vite.config.ts</code> must match it.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>An API call returns 404</summary>
+                            <p>
+                                Check that the route is in the
+                                <code>routes</code> list in
+                                <code>Program.fs</code>, and that the server
+                                rebuilt without errors in the terminal.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>
+                                Reading JSON fails with "Unexpected token
+                                '&lt;'"
+                            </summary>
+                            <p>
+                                The call got the HTML page instead of JSON. The
+                                address probably doesn't start with
+                                <code>/api/</code>.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>
+                                A field from the server is undefined
+                            </summary>
+                            <p>
+                                JSON names are in camel case, so read
+                                <code>reply</code> and not <code>Reply</code>.
+                                Then compare <code>server.d.ts</code> with the
+                                F# type.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>F# picks the wrong record type</summary>
+                            <p>
+                                When two records have the same fields, F#
+                                assumes the one declared last. Say which you
+                                mean:
+                                <code>let model: Message = { Text = "Hi" }</code
+                                >.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>
+                                Windows says 'rm' is not recognized
+                            </summary>
+                            <p>
+                                The clean step uses <code>rm</code>, which comes
+                                with Git for Windows. Run the command from Git
+                                Bash, or add
+                                <code>C:\Program Files\Git\usr\bin</code> to
+                                your PATH.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>
+                                The .NET SDK or Node.js version is wrong
+                            </summary>
+                            <p>
+                                Run <code>dotnet --version</code> and
+                                <code>node --version</code>. You need a .NET 10
+                                SDK, set in <code>global.json</code>, and
+                                Node.js 22.12 or later.
+                            </p>
+                        </details>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <span>F# + Svelte starter by Ody</span>
+            <a
+                href="https://github.com/kubebridge/fsharp-svelte/blob/master/LICENSE"
+                >License</a
+            >
+        </footer>
+
+        <script src="highlight.js"></script>
+        <script src="guide.js"></script>
+    </body>
+</html>

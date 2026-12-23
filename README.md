@@ -7,6 +7,8 @@ This project is a starter template to build Single Page Applications using F# (G
 
 Website: https://kubebridge.github.io/fsharp-svelte/
 
+Guide: https://kubebridge.github.io/fsharp-svelte/guide.html
+
 ## Tools
 - [FSharp](https://dotnet.microsoft.com/en-us/languages/fsharp)
 - [Svelte](https://svelte.dev)
@@ -24,13 +26,20 @@ Website: https://kubebridge.github.io/fsharp-svelte/
 
 1. Run `npx degit kubebridge/fsharp-svelte my-app`
 2. Run `cd my-app`
-2. Run `dotnet fsi build.fsx -t run`
-3. Navigate to http://localhost:3000
+3. Run `dotnet fsi build.fsx -t run`
+4. Navigate to http://localhost:3000
 
 # Adding pages
 
 Each `.svelte` file in `src/Client/src/routes` becomes a page, so `about.svelte` is served at `/about`. See the [sv-router guide](https://sv-router.dev/guide/file-based/route-definition) for layouts, parameters and lazy loading.
 
+# Testing
+
+Run the server tests with
+
+```bash
+dotnet fsi build.fsx -t test
+```
 
 # Building
 
@@ -40,7 +49,7 @@ You can build and bundle the application with the following command
 ```bash
 dotnet fsi build.fsx -t bundle
 ```
-The you can copy the output bundle in `./.deploy`
+Then you can copy the output bundle from `./.deploy`
 
 ## Docker
 
