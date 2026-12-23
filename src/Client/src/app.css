@@ -1,4 +1,4 @@
-@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/onest";
 @import "@fontsource-variable/jetbrains-mono";
 
 :root {
@@ -21,10 +21,9 @@
     --gutter: clamp(1.25rem, 5vw, 6rem);
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-    font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+    font-family: "Onest Variable", system-ui, sans-serif;
     font-size: 1rem;
     line-height: 1.6;
-    word-spacing: 0.06em;
     color: var(--text);
     background-color: var(--page);
     -webkit-font-smoothing: antialiased;
@@ -47,7 +46,7 @@ dd {
 }
 
 h1 {
-    font-size: clamp(2.375rem, 4.6vw, 4.25rem);
+    font-size: clamp(2.375rem, 4.2vw, 4rem);
     font-weight: 600;
     line-height: 1.08;
     letter-spacing: -0.03em;
@@ -68,7 +67,6 @@ code,
 pre {
     font-family: var(--mono);
     font-size: 0.875rem;
-    word-spacing: normal;
 }
 
 :focus-visible {
@@ -82,6 +80,14 @@ pre {
     color: var(--text-soft);
 }
 
+.panel {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: var(--card);
+}
+
 .button {
     display: inline-flex;
     align-items: center;
@@ -91,7 +97,7 @@ pre {
     border-radius: 10px;
     font: inherit;
     font-weight: 600;
-    word-spacing: inherit;
+    font-variant-numeric: tabular-nums;
     text-decoration: none;
     color: var(--text);
     background-color: var(--card);

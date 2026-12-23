@@ -1,4 +1,6 @@
 <script lang="ts">
+    import CodeBlock from "./CodeBlock.svelte";
+
     const serverCode = `let indexHandler: HttpHandler =
     fun next ctx ->
         task {
@@ -39,11 +41,8 @@ message = data.text;`;
     fetchData();
 </script>
 
-<div class="trip">
-    <section class="server">
-        <header><strong>F#</strong><code>src/Server/Program.fs</code></header>
-        <pre>{serverCode}</pre>
-    </section>
+<div class="panel">
+    <CodeBlock side="server" path="src/Server/Program.fs" code={serverCode} />
 
     <div class="wire">
         <code>GET /api/hello</code>
@@ -53,56 +52,15 @@ message = data.text;`;
         </button>
     </div>
 
-    <section class="client">
-        <header>
-            <strong>Svelte</strong><code>
-                src/Client/src/lib/RoundTrip.svelte
-            </code>
-        </header>
-        <pre>{clientCode}</pre>
-        <p class="message" aria-live="polite">{message}</p>
-    </section>
+    <CodeBlock
+        side="client"
+        path="src/Client/src/lib/RoundTrip.svelte"
+        code={clientCode}
+    />
+    <p class="message" aria-live="polite">{message}</p>
 </div>
 
 <style>
-    .trip {
-        min-width: 0;
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        overflow: hidden;
-        background-color: var(--card);
-    }
-
-    header {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 0.25rem 1rem;
-        padding: 0.75rem 1.5rem;
-    }
-
-    header code {
-        font-size: 0.8125rem;
-        overflow-wrap: anywhere;
-    }
-
-    .server header {
-        color: var(--server);
-        background-color: var(--server-tint);
-    }
-
-    .client header {
-        color: var(--client);
-        background-color: var(--client-tint);
-    }
-
-    pre {
-        padding: 1.25rem 1.5rem;
-        line-height: 1.65;
-        overflow-x: auto;
-    }
-
     .wire {
         display: flex;
         flex-wrap: wrap;

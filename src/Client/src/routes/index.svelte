@@ -1,18 +1,14 @@
 <script lang="ts">
     import { p } from "sv-router/generated";
+    import CodeBlock from "../lib/CodeBlock.svelte";
     import Counter from "../lib/Counter.svelte";
+    import counterSource from "../lib/Counter.svelte?raw";
     import RoundTrip from "../lib/RoundTrip.svelte";
 
-    const files = [
-        ["src/Server/Program.fs", "Add an API route"],
-        ["src/Client/src/routes", "Add a page"],
-        ["src/Client/src/server.d.ts", "Describe what the API returns"],
-    ];
-
-    const commands = [
-        ["dotnet fsi build.fsx -t run", "Start both with live reload"],
-        ["dotnet fsi build.fsx -t test", "Run the server tests"],
-        ["dotnet fsi build.fsx -t bundle", "Build into .deploy"],
+    const edits = [
+        ["Add an API route", "src/Server/Program.fs"],
+        ["Add a page", "src/Client/src/routes"],
+        ["Change this page", "src/Client/src/routes/index.svelte"],
     ];
 </script>
 
@@ -44,34 +40,28 @@
     <RoundTrip />
 </div>
 
-{#snippet list(rows: string[][])}
-    <dl>
-        {#each rows as [term, detail]}
-            <div>
-                <dt><code>{term}</code></dt>
-                <dd>{detail}</dd>
-            </div>
-        {/each}
-    </dl>
-{/snippet}
-
 <div class="start">
     <section>
         <h2>Where to start editing</h2>
-        {@render list(files)}
+        <dl>
+            {#each edits as [task, path]}
+                <div>
+                    <dt>{task}</dt>
+                    <dd><code>{path}</code></dd>
+                </div>
+            {/each}
+        </dl>
     </section>
-    <section>
-        <h2>Commands</h2>
-        {@render list(commands)}
-    </section>
-    <section>
-        <h2>State in a component</h2>
-        <p>
-            This button keeps its count in <code>$state</code>. Its source is
-            <code>src/Client/src/lib/Counter.svelte</code>.
-        </p>
-        <Counter />
-    </section>
+    <div class="panel">
+        <CodeBlock
+            side="client"
+            path="src/Client/src/lib/Counter.svelte"
+            code={counterSource.trim()}
+        />
+        <div class="result">
+            <Counter />
+        </div>
+    </div>
 </div>
 
 <p class="docs">
@@ -86,8 +76,8 @@
 <style>
     .hero {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-        gap: clamp(2rem, 5vw, 6rem);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(2rem, 4vw, 5rem);
         align-items: center;
     }
 
@@ -104,35 +94,39 @@
 
     .start {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-        gap: 3rem clamp(2rem, 4vw, 5rem);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(2rem, 4vw, 5rem);
+        align-items: center;
         margin-top: clamp(4rem, 8vw, 7rem);
     }
 
-    .start p {
-        margin: 0.75rem 0 1.25rem;
-        color: var(--text-soft);
+    h2 {
+        font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+        line-height: 1.2;
+        letter-spacing: -0.01em;
     }
 
     dl {
-        margin-top: 0.75rem;
+        margin-top: 1.5rem;
     }
 
     dl div {
-        padding: 0.75rem 0;
-        border-bottom: 1px solid var(--line);
+        padding: 1rem 0;
+        border-top: 1px solid var(--line);
     }
 
-    dl div:last-child {
-        border-bottom: 0;
-    }
-
-    code {
-        overflow-wrap: anywhere;
+    dt {
+        font-weight: 600;
     }
 
     dd {
         color: var(--text-soft);
+        overflow-wrap: anywhere;
+    }
+
+    .result {
+        padding: 1.25rem 1.5rem;
+        border-top: 1px solid var(--line);
     }
 
     .docs {
@@ -141,7 +135,8 @@
     }
 
     @media (max-width: 60rem) {
-        .hero {
+        .hero,
+        .start {
             grid-template-columns: minmax(0, 1fr);
         }
     }
