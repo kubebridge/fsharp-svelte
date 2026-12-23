@@ -33,7 +33,7 @@
             </a>
             <a
                 class="button"
-                href="https://github.com/odytrice/fsharp-svelte"
+                href="https://github.com/kubebridge/fsharp-svelte"
                 target="_blank"
                 rel="noreferrer"
             >

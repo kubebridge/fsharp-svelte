@@ -5,7 +5,7 @@
 
 This project is a starter template to build Single Page Applications using F# (Giraffe) and Svelte. It is bundled together with a Fake script
 
-Website: https://odytrice.github.io/fsharp-svelte/
+Website: https://kubebridge.github.io/fsharp-svelte/
 
 ## Tools
 - [FSharp](https://dotnet.microsoft.com/en-us/languages/fsharp)
@@ -22,7 +22,7 @@ Website: https://odytrice.github.io/fsharp-svelte/
 
 # Running
 
-1. Run `npx degit odytrice/fsharp-svelte my-app`
+1. Run `npx degit kubebridge/fsharp-svelte my-app`
 2. Run `cd my-app`
 2. Run `dotnet fsi build.fsx -t run`
 3. Navigate to http://localhost:3000
