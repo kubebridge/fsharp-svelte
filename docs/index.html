@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>F# + Svelte starter</title>
+        <meta
+            name="description"
+            content="A starter template for single page apps with an F# (Giraffe) server and a Svelte client."
+        />
+        <meta property="og:title" content="F# + Svelte starter" />
+        <meta
+            property="og:description"
+            content="A starter template for single page apps with an F# (Giraffe) server and a Svelte client."
+        />
+        <meta
+            property="og:image"
+            content="https://odytrice.github.io/fsharp-svelte/app-light.png"
+        />
+        <link rel="icon" type="image/svg+xml" href="fsharp.svg" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+        />
+        <style>
+            :root {
+                color-scheme: light dark;
+                --page: light-dark(#f5f7fa, #0f131a);
+                --card: light-dark(#ffffff, #171c25);
+                --raised: light-dark(#eaeef4, #222937);
+                --line: light-dark(#dce2ea, #2a3240);
+                --text: light-dark(#111827, #eef0f5);
+                --text-soft: light-dark(#4b5565, #a9b1c1);
+                --server: light-dark(#1f668f, #74c5ea);
+                --server-tint: light-dark(#e0f0f8, #17303f);
+                --client: light-dark(#b83200, #ff9a75);
+                --client-tint: light-dark(#ffebe3, #402318);
+                --gutter: clamp(1.25rem, 5vw, 6rem);
+
+                font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+                line-height: 1.6;
+                word-spacing: 0.06em;
+                color: var(--text);
+                background-color: var(--page);
+                -webkit-font-smoothing: antialiased;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body,
+            h1,
+            h2,
+            h3,
+            p,
+            pre,
+            dl,
+            dd {
+                margin: 0;
+            }
+
+            h1 {
+                font-size: clamp(2.375rem, 4.6vw, 4.25rem);
+                font-weight: 600;
+                line-height: 1.08;
+                letter-spacing: -0.03em;
+                text-wrap: balance;
+            }
+
+            h2 {
+                font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+                font-weight: 600;
+                line-height: 1.2;
+                letter-spacing: -0.01em;
+            }
+
+            a {
+                color: inherit;
+            }
+
+            code,
+            pre {
+                font-family: "JetBrains Mono", ui-monospace, monospace;
+                font-size: 0.875rem;
+                word-spacing: normal;
+            }
+
+            pre {
+                padding: 1.25rem 1.5rem;
+                line-height: 1.75;
+                overflow-x: auto;
+            }
+
+            :focus-visible {
+                outline: 2px solid var(--server);
+                outline-offset: 3px;
+            }
+
+            header,
+            footer {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.5rem 1.5rem;
+                padding: 1rem var(--gutter);
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-weight: 600;
+            }
+
+            .brand img {
+                height: 1.75rem;
+            }
+
+            main {
+                padding: clamp(2rem, 5vw, 4.5rem) var(--gutter);
+            }
+
+            section {
+                margin-top: clamp(4rem, 8vw, 7rem);
+            }
+
+            .lead {
+                max-width: 40rem;
+                margin-top: 1rem;
+                font-size: 1.125rem;
+                color: var(--text-soft);
+            }
+
+            .split {
+                display: grid;
+                grid-template-columns: repeat(
+                    auto-fit,
+                    minmax(min(100%, 26rem), 1fr)
+                );
+                gap: clamp(1.5rem, 4vw, 5rem);
+                align-items: center;
+            }
+
+            .button {
+                display: inline-flex;
+                align-items: center;
+                min-height: 2.75rem;
+                margin-top: 2rem;
+                padding: 0 1.25rem;
+                border: 0;
+                border-radius: 10px;
+                font: inherit;
+                font-weight: 600;
+                text-decoration: none;
+                color: var(--server);
+                background-color: var(--server-tint);
+                cursor: pointer;
+                transition: background-color 150ms;
+            }
+
+            .button:hover {
+                background-color: var(--raised);
+            }
+
+            .panel {
+                min-width: 0;
+                border: 1px solid var(--line);
+                border-radius: 16px;
+                overflow: hidden;
+                background-color: var(--card);
+            }
+
+            .bar {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.25rem 1rem;
+                min-height: 3.25rem;
+                padding: 0.5rem 1.5rem;
+                border-bottom: 1px solid var(--line);
+            }
+
+            .bar .button {
+                min-height: 2.25rem;
+                margin: 0;
+                padding: 0 0.875rem;
+                font-size: 0.875rem;
+            }
+
+            .bar.server {
+                color: var(--server);
+                background-color: var(--server-tint);
+            }
+
+            .bar.client {
+                color: var(--client);
+                background-color: var(--client-tint);
+            }
+
+            .note {
+                padding: 0 1.5rem 1.25rem;
+                color: var(--text-soft);
+            }
+
+            .shot img {
+                display: block;
+                width: 100%;
+                height: auto;
+            }
+
+            .code {
+                align-items: stretch;
+                gap: 1.5rem;
+                margin-top: 2rem;
+            }
+
+            dl {
+                display: grid;
+                grid-template-columns: repeat(
+                    auto-fit,
+                    minmax(min(100%, 20rem), 1fr)
+                );
+                gap: 2rem clamp(2rem, 4vw, 5rem);
+                margin-top: 2rem;
+            }
+
+            dt {
+                font-weight: 600;
+            }
+
+            dd {
+                margin-top: 0.25rem;
+                color: var(--text-soft);
+            }
+
+            footer {
+                padding-block: 2rem;
+                border-top: 1px solid var(--line);
+                color: var(--text-soft);
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <span class="brand">
+                <img src="fsharp.svg" alt="" />
+                <img src="svelte.svg" alt="" />
+                F# + Svelte
+            </span>
+            <a href="https://github.com/odytrice/fsharp-svelte">GitHub</a>
+        </header>
+
+        <main>
+            <div class="split">
+                <div>
+                    <h1>Start a web app in F# and Svelte</h1>
+                    <p class="lead">
+                        A template for single page apps. The API is F# with
+                        Giraffe, the client is Svelte with TypeScript, and they
+                        build and run together.
+                    </p>
+                    <a
+                        class="button"
+                        href="https://github.com/odytrice/fsharp-svelte"
+                        >View the source</a
+                    >
+                </div>
+                <div class="panel">
+                    <div class="bar">
+                        <strong>Create an app</strong>
+                        <button class="button" id="copy" type="button">
+                            Copy
+                        </button>
+                    </div>
+                    <pre id="commands">
+npx degit odytrice/fsharp-svelte my-app
+cd my-app
+dotnet fsi build.fsx -t run</pre
+                    >
+                    <p class="note">
+                        Then open <code>http://localhost:3000</code>. You need
+                        the .NET 10 SDK and Node.js 22.12 or later.
+                    </p>
+                </div>
+            </div>
+
+            <section>
+                <h2>What you see on the first run</h2>
+                <p class="lead">
+                    The landing page calls the F# server and shows the code on
+                    both sides of the request.
+                </p>
+                <div class="panel shot" style="margin-top: 2rem">
+                    <picture>
+                        <source
+                            srcset="app-dark.png"
+                            media="(prefers-color-scheme: dark)"
+                        />
+                        <img
+                            src="app-light.png"
+                            width="1280"
+                            height="800"
+                            alt="The starter's landing page, with the F# handler above the Svelte code that calls it and the response Hello World from F#!"
+                        />
+                    </picture>
+                </div>
+            </section>
+
+            <section>
+                <h2>Add a route, then a page</h2>
+                <p class="lead">
+                    API routes are a list in one F# file. Pages are files in a
+                    folder, so <code>about.svelte</code> is served at
+                    <code>/about</code>.
+                </p>
+                <div class="split code">
+                    <div class="panel">
+                        <div class="bar server">
+                            <strong>F#</strong
+                            ><code>src/Server/Program.fs</code>
+                        </div>
+                        <pre>
+let routes: Endpoint list =
+    [
+        route "/api/hello" indexHandler
+        route "/api/about" (json {| Text = "About us" |})
+    ]</pre
+                        >
+                    </div>
+                    <div class="panel">
+                        <div class="bar client">
+                            <strong>Svelte</strong
+                            ><code>src/Client/src/routes/about.svelte</code>
+                        </div>
+                        <pre>
+&lt;script lang="ts"&gt;
+    const about = fetch("/api/about").then((r) =&gt; r.json());
+&lt;/script&gt;
+
+{#await about then { text }}
+    &lt;h1&gt;{text}&lt;/h1&gt;
+{/await}</pre
+                        >
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>What is included</h2>
+                <dl>
+                    <div>
+                        <dt>Live reload on both sides</dt>
+                        <dd>
+                            Vite updates the client and
+                            <code>dotnet watch</code> updates the server.
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>File based routing</dt>
+                        <dd>
+                            sv-router builds the routes from your files and type
+                            checks the links.
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>One build script</dt>
+                        <dd>
+                            <code>build.fsx</code> runs, tests, formats and
+                            bundles the app with FAKE.
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>Server tests</dt>
+                        <dd>An xunit project with examples for a handler.</dd>
+                    </div>
+                    <div>
+                        <dt>Formatting</dt>
+                        <dd>Fantomas for F# and Prettier for the client.</dd>
+                    </div>
+                    <div>
+                        <dt>Docker</dt>
+                        <dd>
+                            A Dockerfile that serves the API and the client from
+                            one container.
+                        </dd>
+                    </div>
+                </dl>
+            </section>
+        </main>
+
+        <footer>
+            <span>F# + Svelte starter by Ody</span>
+            <a
+                href="https://github.com/odytrice/fsharp-svelte/blob/master/LICENSE"
+                >License</a
+            >
+        </footer>
+
+        <script>
+            const button = document.getElementById("copy");
+            button.addEventListener("click", async () => {
+                const commands = document.getElementById("commands");
+                try {
+                    await navigator.clipboard.writeText(commands.innerText);
+                    button.textContent = "Copied";
+                } catch {
+                    getSelection().selectAllChildren(commands);
+                    button.textContent = "Selected";
+                }
+                setTimeout(() => (button.textContent = "Copy"), 2000);
+            });
+        </script>
+    </body>
+</html>
