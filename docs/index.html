@@ -88,6 +88,22 @@
                 overflow-x: auto;
             }
 
+            .declaration {
+                color: light-dark(#3451c6, #93a8ff);
+            }
+
+            .keyword {
+                color: light-dark(#7b3fa0, #c9a0ec);
+            }
+
+            .string {
+                color: light-dark(#1c6b45, #8fd3a8);
+            }
+
+            .type {
+                color: light-dark(#8a5a00, #e6c07b);
+            }
+
             :focus-visible {
                 outline: 2px solid var(--server);
                 outline-offset: 3px;
@@ -455,6 +471,27 @@ let routes: Endpoint list =
         </footer>
 
         <script>
+            // Just enough F#, Svelte and shell for the snippets on this page
+            const token =
+                /("[^"]*"|\b[A-Z]\w*|<\/?\w+|\{[#/]\w+|\$\w+|\b(?:let|const|fun|task|return|await|as)\b!?|^(?:npx|cd|dotnet)\b| -\w\b)/m;
+            const kind = (part) => {
+                if (part[0] === `"`) return "string";
+                if (/^[A-Z]/.test(part)) return "type";
+                return /^(let|const|fun|npx|cd|dotnet|<)/.test(part)
+                    ? "declaration"
+                    : "keyword";
+            };
+            for (const pre of document.querySelectorAll("pre")) {
+                const parts = pre.textContent.split(token).map((part, i) => {
+                    if (i % 2 === 0) return part;
+                    const span = document.createElement("span");
+                    span.className = kind(part);
+                    span.textContent = part;
+                    return span;
+                });
+                pre.replaceChildren(...parts);
+            }
+
             const button = document.getElementById("copy");
             button.addEventListener("click", async () => {
                 const commands = document.getElementById("commands");
