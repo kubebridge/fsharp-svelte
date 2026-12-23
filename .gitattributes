@@ -1,0 +1,4 @@
+* text=auto eol=lf
+
+# Keep the project website out of apps created from this template
+/docs export-ignore

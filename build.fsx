@@ -1,5 +1,5 @@
-#r "nuget:Fake.Core.Target, 5.23"
-#r "nuget:Fake.IO.FileSystem, 5.23"
+#r "nuget:Fake.Core.Target, 6.2.0"
+#r "nuget:Fake.IO.FileSystem, 6.2.0"
 
 open Fake.Core
 open Fake.IO

@@ -2,9 +2,11 @@ module Server.App
 
 open System
 open System.IO
+open System.Threading.Tasks
 open Microsoft.AspNetCore.Builder
 open Microsoft.AspNetCore.Cors.Infrastructure
 open Microsoft.AspNetCore.Hosting
+open Microsoft.AspNetCore.Http
 open Microsoft.Extensions.Hosting
 open Microsoft.Extensions.Logging
 open Microsoft.Extensions.DependencyInjection
@@ -47,15 +49,21 @@ let routes: Endpoint list =
 
 let errorHandler (ex : Exception) (logger : ILogger) =
     logger.LogError(ex, "An unhandled exception has occurred while executing the request.")
-    clearResponse >=> setStatusCode 500 >=> text ex.Message
+    clearResponse >=> setStatusCode 500 >=> text "An unexpected error occurred."
 
 // ---------------------------------
 // Config and Main
 // ---------------------------------
 
+let apiNotFound =
+    RequestDelegate(fun ctx ->
+        ctx.Response.StatusCode <- StatusCodes.Status404NotFound
+        Task.CompletedTask)
+
 let indexFallback (endpoints: IEndpointRouteBuilder)  =
-    endpoints.MapFallbackToFile("index.html")
-    |> ignore
+    // Unknown API routes must not fall through to the client's index.html
+    endpoints.MapFallback("/api/{**path}", apiNotFound) |> ignore
+    endpoints.MapFallbackToFile("index.html") |> ignore
 
 let configureCors (builder : CorsPolicyBuilder) =
     builder

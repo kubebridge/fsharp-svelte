@@ -1,7 +1,7 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 
 # Install NodeJS
-ENV NODE_VERSION=22.4.0
+ENV NODE_VERSION=24.20.0
 RUN apt install -y curl
 RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
 ENV NVM_DIR=/root/.nvm
@@ -26,7 +26,7 @@ RUN dotnet restore
 # NPM Restore
 WORKDIR /root/build/Client
 COPY ./src/Client/package*.json .
-RUN npm ci
+RUN npm ci --ignore-scripts
 
 WORKDIR /root/build
 # Copy Application
