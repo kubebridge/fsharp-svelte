@@ -4,6 +4,7 @@
     "version": "0.0.0",
     "type": "module",
     "scripts": {
+        "postinstall": "sv-router",
         "dev": "vite",
         "clean": "rm -rf dist",
         "build": "vite build",
@@ -13,12 +14,17 @@
         "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json"
     },
     "devDependencies": {
-        "@sveltejs/vite-plugin-svelte": "^6.2.4",
-        "@tsconfig/svelte": "^5.0.8",
-        "prettier-plugin-svelte": "^3.5.0",
-        "svelte": "^5.53.2",
-        "svelte-check": "^4.4.3",
-        "typescript": "~5.9.3",
-        "vite": "^7.3.1"
+        "@fontsource-variable/jetbrains-mono": "^5.3.1",
+        "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+        "@sveltejs/ts-content-mapper": "^0.2.2",
+        "@sveltejs/vite-plugin-svelte": "^7.4.0",
+        "@tsconfig/svelte": "^5.0.9",
+        "prettier": "^3.10.3",
+        "prettier-plugin-svelte": "^4.2.0",
+        "sv-router": "^0.20.0",
+        "svelte": "^5.63.0",
+        "svelte-check": "^4.8.2",
+        "typescript": "^7.1.2",
+        "vite": "^8.4.5"
     }
 }

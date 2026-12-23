@@ -1,79 +1,121 @@
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/jetbrains-mono";
+
 :root {
-    font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-    line-height: 1.5;
-    font-weight: 400;
-
     color-scheme: light dark;
-    color: rgba(255, 255, 255, 0.87);
-    background-color: #242424;
 
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
+    --page: light-dark(#f5f7fa, #0f131a);
+    --card: light-dark(#ffffff, #171c25);
+    --raised: light-dark(#eaeef4, #222937);
+    --line: light-dark(#dce2ea, #2a3240);
+    --text: light-dark(#111827, #eef0f5);
+    --text-soft: light-dark(#4b5565, #a9b1c1);
+
+    /* Blue marks the F# server, orange marks the Svelte client */
+    --server: light-dark(#1f668f, #74c5ea);
+    --server-tint: light-dark(#e0f0f8, #17303f);
+    --client: light-dark(#b83200, #ff9a75);
+    --client-tint: light-dark(#ffebe3, #402318);
+
+    --mono: "JetBrains Mono Variable", ui-monospace, monospace;
+    --gutter: clamp(1.25rem, 5vw, 6rem);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    word-spacing: 0.06em;
+    color: var(--text);
+    background-color: var(--page);
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-    font-weight: 500;
-    color: #646cff;
-    text-decoration: inherit;
-}
-a:hover {
-    color: #535bf2;
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
-body {
+body,
+h1,
+h2,
+p,
+pre,
+dl,
+dd {
     margin: 0;
-    display: flex;
-    place-items: center;
-    min-width: 320px;
-    min-height: 100vh;
 }
 
 h1 {
-    font-size: 3.2em;
-    line-height: 1.1;
+    font-size: clamp(2.375rem, 4.6vw, 4.25rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
 }
 
-.card {
-    padding: 2em;
+h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.4;
 }
 
-#app {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 2rem;
-    text-align: center;
+a {
+    color: inherit;
 }
 
-button {
-    border-radius: 8px;
-    border: 1px solid transparent;
-    padding: 0.6em 1.2em;
-    font-size: 1em;
-    font-weight: 500;
-    font-family: inherit;
-    background-color: #1a1a1a;
+code,
+pre {
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    word-spacing: normal;
+}
+
+:focus-visible {
+    outline: 2px solid var(--server);
+    outline-offset: 3px;
+}
+
+.lead {
+    max-width: 36rem;
+    font-size: 1.125rem;
+    color: var(--text-soft);
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 600;
+    word-spacing: inherit;
+    text-decoration: none;
+    color: var(--text);
+    background-color: var(--card);
     cursor: pointer;
-    transition: border-color 0.25s;
-}
-button:hover {
-    border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-    outline: 4px auto -webkit-focus-ring-color;
+    transition: background-color 150ms var(--ease);
 }
 
-@media (prefers-color-scheme: light) {
-    :root {
-        color: #213547;
-        background-color: #ffffff;
-    }
-    a:hover {
-        color: #747bff;
-    }
-    button {
-        background-color: #f9f9f9;
-    }
+.button:hover {
+    background-color: var(--raised);
+}
+
+.button.server {
+    border-color: transparent;
+    color: var(--server);
+    background-color: var(--server-tint);
+}
+
+.button.client {
+    border-color: transparent;
+    color: var(--client);
+    background-color: var(--client-tint);
+}
+
+.button.server:hover,
+.button.client:hover {
+    background-color: var(--raised);
 }

@@ -5,12 +5,20 @@
 
 This project is a starter template to build Single Page Applications using F# (Giraffe) and Svelte. It is bundled together with a Fake script
 
+Website: https://odytrice.github.io/fsharp-svelte/
+
 ## Tools
 - [FSharp](https://dotnet.microsoft.com/en-us/languages/fsharp)
 - [Svelte](https://svelte.dev)
 - [Giraffe](https://giraffe.wiki/)
+- [sv-router](https://sv-router.dev/)
 - [Vite](https://vite.dev/)
 - [Fake](https://fake.build/index.html)
+
+# Requirements
+
+- [.NET 10 SDK](https://dotnet.microsoft.com/download)
+- [Node.js](https://nodejs.org/) 22.12 or later
 
 # Running
 
@@ -18,6 +26,10 @@ This project is a starter template to build Single Page Applications using F# (G
 2. Run `cd my-app`
 2. Run `dotnet fsi build.fsx -t run`
 3. Navigate to http://localhost:3000
+
+# Adding pages
+
+Each `.svelte` file in `src/Client/src/routes` becomes a page, so `about.svelte` is served at `/about`. See the [sv-router guide](https://sv-router.dev/guide/file-based/route-definition) for layouts, parameters and lazy loading.
 
 
 # Building
